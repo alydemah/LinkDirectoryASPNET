@@ -1,0 +1,79 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="LinkDirectory.SiteMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head runat="server">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="content-language" content="en" />
+    <meta name="robots" content="all,follow" />
+    <link rel="stylesheet" media="screen,projection" type="text/css" href="~/Styles/main.css" />
+    <!--[if lte IE 6]><link rel="stylesheet" type="text/css" href="Styles/main-msie.css" /><![endif]-->
+    <link rel="stylesheet" media="print" type="text/css" href="~/Styles/print.css" />
+    <script type="text/javascript" src='<%=ResolveUrl("~/Scripts/prototype.js") %>'></script>
+    <script type="text/javascript" src='<%=ResolveUrl("~/Scripts/tabs.js") %>'></script>
+    <script type="text/javascript" src='<%=ResolveUrl("~/Scripts/tooltip.js") %>'></script>
+    <script type="text/javascript" src='<%=ResolveUrl("~/Scripts/showdetail.js") %>'></script>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+<form id="form1" runat="server">
+<div id="main">
+
+    <!-- Header -->
+    <div id="header">
+        <h1 id="logo"><a href='<%=ResolveUrl("~/Default.aspx") %>' title="[Go to homepage]"><img src='<%=ResolveUrl("~/images/logo.gif") %>' alt="Link Directory" /></a></h1>
+        <hr class="noscreen" />
+
+        <!-- Date -->
+        <div class='date date-<%=DateTime.Now.Day.ToString("00") %>'>
+            <p class="nom"><strong><%= DateTime.Now.ToString("dddd, MMMM d, yyyy") %></strong><br />
+            <span class="nonhigh">
+            <% if (Session["UserID"] != null) { %>
+                Welcome, <%= Session["UserLogin"] %> | <a href='<%=ResolveUrl("~/Account/Logout.aspx") %>'>Logout</a>
+            <% } else { %>
+                <a href='<%=ResolveUrl("~/Account/Login.aspx") %>'>Login</a> | <a href='<%=ResolveUrl("~/Account/Register.aspx") %>'>Register</a>
+            <% } %>
+            </span></p>
+        </div> <!-- /date -->
+
+    <hr class="noscreen" />
+    </div> <!-- /header -->
+
+    <!-- Search -->
+    <div id="search-top"></div>
+    <div id="search">
+        <div id="search-in">
+            <div id="s01">
+                <p class="nom t-center">
+                    <label for="txtSearch">Search:</label>
+                    <asp:TextBox ID="txtSearch" runat="server" Width="500px" CssClass="" />
+                    <asp:ImageButton ID="btnSearch" runat="server" ImageUrl="~/images/search-button.gif" CssClass="search-submit" OnClick="btnSearch_Click" />
+                </p>
+            </div>
+        <hr class="noscreen" />
+        </div> <!-- /search-in -->
+    </div> <!-- /search -->
+    <div id="search-bottom"></div>
+
+    <!-- Content -->
+    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <!-- Footer -->
+    <div id="footer">
+    <hr class="noscreen" />
+        <p class="f-right noprint">
+            <a href='<%=ResolveUrl("~/Sitemap.aspx") %>'>Sitemap</a>,
+            <a href='<%=ResolveUrl("~/Contact.aspx") %>'>Contact</a>,
+            <a href='<%=ResolveUrl("~/Faq.aspx") %>'>FAQ</a>,
+            <a href='<%=ResolveUrl("~/Help.aspx") %>'>Help</a>
+        </p>
+        <p>&copy;&nbsp;<%= DateTime.Now.Year %> <a href='<%=ResolveUrl("~/Default.aspx") %>'>Link Directory</a><br />
+        <span id="copy">Total Links: <asp:Literal ID="litTotalLinks" runat="server" /> | Categories: <asp:Literal ID="litTotalCategories" runat="server" /></span></p>
+    </div> <!-- /footer -->
+
+</div> <!-- /main -->
+</form>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="LinkDirectory.Admin.AdminMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Link Directory Admin Panel</title>
+    <link rel="stylesheet" type="text/css" href="main.css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+<form id="form1" runat="server">
+    <div class="wrapper">
+
+        <h1 class="logo">Link Directory Admin Panel</h1>
+        <p class="txt_right">Logged in as <strong><%= Session["UserLogin"] %></strong> <span class="v_line"> | </span> <a href='<%=ResolveUrl("~/Account/Logout.aspx") %>'>Logout</a> <span class="v_line"> | </span> <a href='<%=ResolveUrl("~/Default.aspx") %>'>View Site</a></p>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <ul>
+                <li><a href='<%=ResolveUrl("~/Admin/Default.aspx") %>' class='<%= GetActiveClass("Default") %>'>Dashboard</a></li>
+                <li><a href='<%=ResolveUrl("~/Admin/Categories.aspx") %>' class='<%= GetActiveClass("Categories") %>'>Categories</a></li>
+                <li><a href='<%=ResolveUrl("~/Admin/Links.aspx") %>' class='<%= GetActiveClass("Links") %>'>Links</a></li>
+                <li><a href='<%=ResolveUrl("~/Admin/Users.aspx") %>' class='<%= GetActiveClass("Users") %>'>Users</a></li>
+                <li><a href='<%=ResolveUrl("~/Admin/Emailer.aspx") %>' class='<%= GetActiveClass("Emailer") %>'>Emailer</a></li>
+                <li><a href='<%=ResolveUrl("~/Admin/Settings.aspx") %>' class='<%= GetActiveClass("Settings") %>'>Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="clear"></div>
+
+        <div class="content">
+            <asp:ContentPlaceHolder ID="AdminContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <p class="footer">Link Directory Admin Panel <span class="v_line"> |</span> Version 1.0</p>
+
+    </div>
+</form>
+</body>
+</html>
